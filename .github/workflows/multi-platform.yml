@@ -15,16 +15,16 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            target: win
+            target: Win64
           - os: macos-latest
-            target: mac
+            target: MacOS
           - os: ubuntu-latest
-            target: linux
+            target: Android64
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Build Geode mod
-        uses: geode-sdk/build-geode-mod@v1
+        uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
